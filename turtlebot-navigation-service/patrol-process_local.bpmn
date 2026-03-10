@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0a01y0u" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.37.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.23.0">
+  <bpmn:process id="Process_1mj2atf" name="robot_patrol_local" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1" name="started&#10;patroling">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="stop" label="Stop?" type="boolean" defaultValue="false" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>Flow_0dqxqdp</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_0dqxqdp" sourceRef="StartEvent_1" targetRef="Gateway_148gghz" />
+    <bpmn:parallelGateway id="Gateway_148gghz">
+      <bpmn:incoming>Flow_0dqxqdp</bpmn:incoming>
+      <bpmn:outgoing>Flow_03aplvw</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0e3i2xv</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:parallelGateway id="Gateway_1yqunpw">
+      <bpmn:incoming>Flow_16ke0d1</bpmn:incoming>
+      <bpmn:incoming>Flow_1a7qkzy</bpmn:incoming>
+      <bpmn:outgoing>Flow_116twc6</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:exclusiveGateway id="Gateway_0y8d9hy">
+      <bpmn:incoming>Flow_03aplvw</bpmn:incoming>
+      <bpmn:incoming>Flow_1ts9wzt</bpmn:incoming>
+      <bpmn:outgoing>Flow_0s9cs09</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_03aplvw" sourceRef="Gateway_148gghz" targetRef="Gateway_0y8d9hy" />
+    <bpmn:exclusiveGateway id="Gateway_1igtzh6" name="stop&#10;requested?">
+      <bpmn:incoming>Flow_0ng64xy</bpmn:incoming>
+      <bpmn:outgoing>Flow_16ke0d1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1ts9wzt</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_16ke0d1" name="stop" sourceRef="Gateway_1igtzh6" targetRef="Gateway_1yqunpw">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${stop == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:endEvent id="Event_1o3x8gb" name="ended&#10;patroling">
+      <bpmn:incoming>Flow_116twc6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_116twc6" sourceRef="Gateway_1yqunpw" targetRef="Event_1o3x8gb" />
+    <bpmn:serviceTask id="Activity_08b7j0f" name="Go to factory">
+      <bpmn:extensionElements>
+        <camunda:connector>
+          <camunda:inputOutput>
+            <camunda:inputParameter name="url">
+              <camunda:script scriptFormat="javascript">url = "http://localhost:8000/navigate_to_location"</camunda:script>
+            </camunda:inputParameter>
+            <camunda:inputParameter name="method">POST</camunda:inputParameter>
+            <camunda:inputParameter name="headers">
+              <camunda:map>
+                <camunda:entry key="Content-Type">application/json</camunda:entry>
+              </camunda:map>
+            </camunda:inputParameter>
+            <camunda:inputParameter name="payload">{"location_name": "factory"}</camunda:inputParameter>
+            <camunda:outputParameter name="response">${response}</camunda:outputParameter>
+            <camunda:outputParameter name="statusCode">${statusCode}</camunda:outputParameter>
+          </camunda:inputOutput>
+          <camunda:connectorId>http-connector</camunda:connectorId>
+        </camunda:connector>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_04cqdm2</bpmn:incoming>
+      <bpmn:outgoing>Flow_0p5xl9q</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_0k0n97n" name="Go to lecture">
+      <bpmn:extensionElements>
+        <camunda:connector>
+          <camunda:inputOutput>
+            <camunda:inputParameter name="url">
+              <camunda:script scriptFormat="javascript">url = "http://localhost:8000/navigate_to_location"</camunda:script>
+            </camunda:inputParameter>
+            <camunda:inputParameter name="method">POST</camunda:inputParameter>
+            <camunda:inputParameter name="headers">
+              <camunda:map>
+                <camunda:entry key="Content-Type">application/json</camunda:entry>
+              </camunda:map>
+            </camunda:inputParameter>
+            <camunda:inputParameter name="payload">{"location_name": "lecture"}</camunda:inputParameter>
+            <camunda:outputParameter name="response">${response}</camunda:outputParameter>
+            <camunda:outputParameter name="statusCode">${statusCode}</camunda:outputParameter>
+          </camunda:inputOutput>
+          <camunda:connectorId>http-connector</camunda:connectorId>
+        </camunda:connector>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_00cltue</bpmn:incoming>
+      <bpmn:outgoing>Flow_0hupzuv</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_0o61xby" name="Go to workplaces">
+      <bpmn:extensionElements>
+        <camunda:connector>
+          <camunda:inputOutput>
+            <camunda:inputParameter name="url">
+              <camunda:script scriptFormat="javascript">url = "http://localhost:8000/navigate_to_location"</camunda:script>
+            </camunda:inputParameter>
+            <camunda:inputParameter name="method">POST</camunda:inputParameter>
+            <camunda:inputParameter name="headers">
+              <camunda:map>
+                <camunda:entry key="Content-Type">application/json</camunda:entry>
+              </camunda:map>
+            </camunda:inputParameter>
+            <camunda:inputParameter name="payload">{"location_name": "workplaces"}</camunda:inputParameter>
+            <camunda:outputParameter name="response">${response}</camunda:outputParameter>
+            <camunda:outputParameter name="statusCode">${statusCode}</camunda:outputParameter>
+          </camunda:inputOutput>
+          <camunda:connectorId>http-connector</camunda:connectorId>
+        </camunda:connector>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0ptpx9e</bpmn:incoming>
+      <bpmn:outgoing>Flow_1614ov2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_0io44r5" name="Go to entrance">
+      <bpmn:extensionElements>
+        <camunda:connector>
+          <camunda:inputOutput>
+            <camunda:inputParameter name="url">
+              <camunda:script scriptFormat="javascript">url = "http://localhost:8000/navigate_to_location"</camunda:script>
+            </camunda:inputParameter>
+            <camunda:inputParameter name="method">POST</camunda:inputParameter>
+            <camunda:inputParameter name="headers">
+              <camunda:map>
+                <camunda:entry key="Content-Type">application/json</camunda:entry>
+              </camunda:map>
+            </camunda:inputParameter>
+            <camunda:inputParameter name="payload">{"location_name": "entrance"}</camunda:inputParameter>
+            <camunda:outputParameter name="response">${response}</camunda:outputParameter>
+            <camunda:outputParameter name="statusCode">${statusCode}</camunda:outputParameter>
+          </camunda:inputOutput>
+          <camunda:connectorId>http-connector</camunda:connectorId>
+        </camunda:connector>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_19o7rmd</bpmn:incoming>
+      <bpmn:outgoing>Flow_0qzmocs</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_1t74y8m" name="Go to iot area">
+      <bpmn:extensionElements>
+        <camunda:connector>
+          <camunda:inputOutput>
+            <camunda:inputParameter name="url">
+              <camunda:script scriptFormat="javascript">url = "http://localhost:8000/navigate_to_location"</camunda:script>
+            </camunda:inputParameter>
+            <camunda:inputParameter name="method">POST</camunda:inputParameter>
+            <camunda:inputParameter name="headers">
+              <camunda:map>
+                <camunda:entry key="Content-Type">application/json</camunda:entry>
+              </camunda:map>
+            </camunda:inputParameter>
+            <camunda:inputParameter name="payload">{"location_name": "iot-area"}</camunda:inputParameter>
+            <camunda:outputParameter name="response">${response}</camunda:outputParameter>
+            <camunda:outputParameter name="statusCode">${statusCode}</camunda:outputParameter>
+          </camunda:inputOutput>
+          <camunda:connectorId>http-connector</camunda:connectorId>
+        </camunda:connector>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1szvt5d</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ocyji5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_0g4sssl" name="Go to robot">
+      <bpmn:extensionElements>
+        <camunda:connector>
+          <camunda:inputOutput>
+            <camunda:inputParameter name="url">
+              <camunda:script scriptFormat="javascript">url = "http://localhost:8000/navigate_to_location"</camunda:script>
+            </camunda:inputParameter>
+            <camunda:inputParameter name="method">POST</camunda:inputParameter>
+            <camunda:inputParameter name="headers">
+              <camunda:map>
+                <camunda:entry key="Content-Type">application/json</camunda:entry>
+              </camunda:map>
+            </camunda:inputParameter>
+            <camunda:inputParameter name="payload">{"location_name": "robot"}</camunda:inputParameter>
+            <camunda:outputParameter name="response">${response}</camunda:outputParameter>
+            <camunda:outputParameter name="statusCode">${statusCode}</camunda:outputParameter>
+          </camunda:inputOutput>
+          <camunda:connectorId>http-connector</camunda:connectorId>
+        </camunda:connector>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0fkkv1l</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ng64xy</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_0p5xl9q" sourceRef="Activity_08b7j0f" targetRef="wait_lecture" />
+    <bpmn:sequenceFlow id="Flow_0hupzuv" sourceRef="Activity_0k0n97n" targetRef="wait_workplaces" />
+    <bpmn:sequenceFlow id="Flow_1614ov2" sourceRef="Activity_0o61xby" targetRef="wait_entrance" />
+    <bpmn:sequenceFlow id="Flow_0qzmocs" sourceRef="Activity_0io44r5" targetRef="wait_iot-area" />
+    <bpmn:sequenceFlow id="Flow_0ocyji5" sourceRef="Activity_1t74y8m" targetRef="wait_robot" />
+    <bpmn:sequenceFlow id="Flow_0ng64xy" sourceRef="Activity_0g4sssl" targetRef="Gateway_1igtzh6" />
+    <bpmn:sequenceFlow id="Flow_1ts9wzt" name="no stop" sourceRef="Gateway_1igtzh6" targetRef="Gateway_0y8d9hy">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${stop == false}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0e3i2xv" sourceRef="Gateway_148gghz" targetRef="Activity_10t4u6t" />
+    <bpmn:userTask id="Activity_10t4u6t" name="Confirm stop">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="stop" label="Stop?" type="boolean" defaultValue="true" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0e3i2xv</bpmn:incoming>
+      <bpmn:outgoing>Flow_1a7qkzy</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="Flow_1a7qkzy" sourceRef="Activity_10t4u6t" targetRef="Gateway_1yqunpw" />
+    <bpmn:intermediateCatchEvent id="wait_lecture" name="wait 5s">
+      <bpmn:incoming>Flow_0p5xl9q</bpmn:incoming>
+      <bpmn:outgoing>Flow_00cltue</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_0yozzbj">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT5S</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="wait_workplaces" name="wait 5s">
+      <bpmn:incoming>Flow_0hupzuv</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ptpx9e</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_0sfzkcc">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT5S</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="wait_entrance" name="wait 5s">
+      <bpmn:incoming>Flow_1614ov2</bpmn:incoming>
+      <bpmn:outgoing>Flow_19o7rmd</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_1ukhq76">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT5S</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="wait_iot-area" name="wait 5s">
+      <bpmn:incoming>Flow_0qzmocs</bpmn:incoming>
+      <bpmn:outgoing>Flow_1szvt5d</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_01rgc4m">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT5S</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="wait_robot" name="wait 5s">
+      <bpmn:incoming>Flow_0ocyji5</bpmn:incoming>
+      <bpmn:outgoing>Flow_0fkkv1l</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_1j0xixf">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT5S</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="Flow_00cltue" sourceRef="wait_lecture" targetRef="Activity_0k0n97n" />
+    <bpmn:sequenceFlow id="Flow_0ptpx9e" sourceRef="wait_workplaces" targetRef="Activity_0o61xby" />
+    <bpmn:sequenceFlow id="Flow_19o7rmd" sourceRef="wait_entrance" targetRef="Activity_0io44r5" />
+    <bpmn:sequenceFlow id="Flow_1szvt5d" sourceRef="wait_iot-area" targetRef="Activity_1t74y8m" />
+    <bpmn:sequenceFlow id="Flow_0fkkv1l" sourceRef="wait_robot" targetRef="Activity_0g4sssl" />
+    <bpmn:intermediateCatchEvent id="wait_factory" name="wait 5s">
+      <bpmn:incoming>Flow_0s9cs09</bpmn:incoming>
+      <bpmn:outgoing>Flow_04cqdm2</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_0frqfv3">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT5S</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="Flow_04cqdm2" sourceRef="wait_factory" targetRef="Activity_08b7j0f" />
+    <bpmn:sequenceFlow id="Flow_0s9cs09" sourceRef="Gateway_0y8d9hy" targetRef="wait_factory" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Process_1mj2atf">
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="202" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="199" y="205" width="43" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_13th9z6_di" bpmnElement="Gateway_148gghz">
+        <dc:Bounds x="255" y="155" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0iwyve6_di" bpmnElement="Gateway_1yqunpw">
+        <dc:Bounds x="1530" y="155" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0y8d9hy_di" bpmnElement="Gateway_0y8d9hy" isMarkerVisible="true">
+        <dc:Bounds x="322" y="155" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1igtzh6_di" bpmnElement="Gateway_1igtzh6" isMarkerVisible="true">
+        <dc:Bounds x="1454" y="155" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1451" y="212" width="56" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1o3x8gb_di" bpmnElement="Event_1o3x8gb">
+        <dc:Bounds x="1603" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1600" y="205" width="43" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0dw12em" bpmnElement="Activity_08b7j0f">
+        <dc:Bounds x="444" y="140" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0uhy6ga" bpmnElement="Activity_0k0n97n">
+        <dc:Bounds x="621" y="140" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_02id4fk" bpmnElement="Activity_0o61xby">
+        <dc:Bounds x="797" y="140" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1hgoplv" bpmnElement="Activity_0io44r5">
+        <dc:Bounds x="974" y="140" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0urg0uy" bpmnElement="Activity_1t74y8m">
+        <dc:Bounds x="1153" y="140" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1gfqkvf" bpmnElement="Activity_0g4sssl">
+        <dc:Bounds x="1332" y="140" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1ccfznv_di" bpmnElement="Activity_10t4u6t">
+        <dc:Bounds x="886" y="240" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0pbkchp_di" bpmnElement="wait_lecture">
+        <dc:Bounds x="565" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="566" y="138" width="34" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0q03zfg" bpmnElement="wait_workplaces">
+        <dc:Bounds x="741" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="742" y="138" width="34" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_14x6hwe" bpmnElement="wait_entrance">
+        <dc:Bounds x="918" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="919" y="138" width="34" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_0cp7l5e" bpmnElement="wait_iot-area">
+        <dc:Bounds x="1096" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1097" y="138" width="34" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1vod1x5" bpmnElement="wait_robot">
+        <dc:Bounds x="1274" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1275" y="138" width="34" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1jnqzi0" bpmnElement="wait_factory">
+        <dc:Bounds x="388" y="162" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="389" y="138" width="34" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0dqxqdp_di" bpmnElement="Flow_0dqxqdp">
+        <di:waypoint x="238" y="180" />
+        <di:waypoint x="255" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_03aplvw_di" bpmnElement="Flow_03aplvw">
+        <di:waypoint x="305" y="180" />
+        <di:waypoint x="322" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_16ke0d1_di" bpmnElement="Flow_16ke0d1">
+        <di:waypoint x="1504" y="180" />
+        <di:waypoint x="1530" y="180" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1507" y="162" width="22" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_116twc6_di" bpmnElement="Flow_116twc6">
+        <di:waypoint x="1580" y="180" />
+        <di:waypoint x="1603" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_1lajwc0" bpmnElement="Flow_0p5xl9q">
+        <di:waypoint x="544" y="180" />
+        <di:waypoint x="565" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_0vt5lt9" bpmnElement="Flow_0hupzuv">
+        <di:waypoint x="721" y="180" />
+        <di:waypoint x="741" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_048pb5n" bpmnElement="Flow_1614ov2">
+        <di:waypoint x="897" y="180" />
+        <di:waypoint x="918" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_0j9blhn" bpmnElement="Flow_0qzmocs">
+        <di:waypoint x="1074" y="180" />
+        <di:waypoint x="1096" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="BPMNEdge_184er37" bpmnElement="Flow_0ocyji5">
+        <di:waypoint x="1253" y="180" />
+        <di:waypoint x="1274" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ng64xy_di" bpmnElement="Flow_0ng64xy">
+        <di:waypoint x="1432" y="180" />
+        <di:waypoint x="1454" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ts9wzt_di" bpmnElement="Flow_1ts9wzt">
+        <di:waypoint x="1479" y="155" />
+        <di:waypoint x="1479" y="120" />
+        <di:waypoint x="347" y="120" />
+        <di:waypoint x="347" y="155" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="895" y="102" width="37" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0e3i2xv_di" bpmnElement="Flow_0e3i2xv">
+        <di:waypoint x="280" y="205" />
+        <di:waypoint x="280" y="280" />
+        <di:waypoint x="886" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1a7qkzy_di" bpmnElement="Flow_1a7qkzy">
+        <di:waypoint x="986" y="280" />
+        <di:waypoint x="1555" y="280" />
+        <di:waypoint x="1555" y="205" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_00cltue_di" bpmnElement="Flow_00cltue">
+        <di:waypoint x="601" y="180" />
+        <di:waypoint x="621" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ptpx9e_di" bpmnElement="Flow_0ptpx9e">
+        <di:waypoint x="777" y="180" />
+        <di:waypoint x="797" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_19o7rmd_di" bpmnElement="Flow_19o7rmd">
+        <di:waypoint x="954" y="180" />
+        <di:waypoint x="974" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1szvt5d_di" bpmnElement="Flow_1szvt5d">
+        <di:waypoint x="1132" y="180" />
+        <di:waypoint x="1153" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0fkkv1l_di" bpmnElement="Flow_0fkkv1l">
+        <di:waypoint x="1310" y="180" />
+        <di:waypoint x="1332" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_04cqdm2_di" bpmnElement="Flow_04cqdm2">
+        <di:waypoint x="424" y="180" />
+        <di:waypoint x="444" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0s9cs09_di" bpmnElement="Flow_0s9cs09">
+        <di:waypoint x="372" y="180" />
+        <di:waypoint x="388" y="180" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
