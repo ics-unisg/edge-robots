@@ -1,4 +1,6 @@
 # edge-robots
+[![DOI](https://zenodo.org/badge/1177263608.svg)](https://doi.org/10.5281/zenodo.21398060)
+
 This repository contains the source code of the navigation service and sensor data collector for the paper *"Autonomous Mobile Robots with Business Process Management Systems at the Edge"*.
 
 In order to run the prototype, the ROS2-based navigation stack on the TurtleBot needs to be started and a map loaded for navigation as documented here:
