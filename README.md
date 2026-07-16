@@ -3,7 +3,7 @@
 
 This repository contains the source code of the navigation service and sensor data collector for the paper *"Autonomous Mobile Robots with Business Process Management Systems at the Edge"*.
 
-In order to run the prototype, the ROS2-based navigation stack on the TurtleBot needs to be started and a map loaded for navigation as documented here:
+In order to run the prototype, the ROS2-based navigation stack on the TurtleBot needs to be started (tested with ROS2 Humble on Ubuntu 22.04) and a map loaded for navigation as documented here:
 https://turtlebot.github.io/turtlebot4-user-manual/tutorials/navigation.html.
 
 Furthermore, rosbridge needs to be installed and running on the TurtleBot as documented here:
